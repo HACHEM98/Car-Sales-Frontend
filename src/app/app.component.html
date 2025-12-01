@@ -1,0 +1,115 @@
+<mat-toolbar color="primary" class="app-toolbar">
+  <button mat-icon-button class="menu-button" (click)="sidenav.toggle()">
+    <mat-icon>menu</mat-icon>
+  </button>
+  
+  <a routerLink="/" class="logo-link">
+    <mat-icon>directions_car</mat-icon>
+    <span class="logo-text">{{ title }}</span>
+  </a>
+
+  <span class="spacer"></span>
+
+  <button mat-icon-button (click)="toggleTheme()" [attr.aria-label]="'Toggle theme'">
+    <mat-icon>{{ isDarkMode ? 'light_mode' : 'dark_mode' }}</mat-icon>
+  </button>
+
+  <nav class="desktop-nav">
+    <a mat-button routerLink="/" routerLinkActive="active">Home</a>
+    <a mat-button routerLink="/cars" routerLinkActive="active">Browse Cars</a>
+    
+    <a *ngIf="!isAuthenticated" mat-button routerLink="/login">Login</a>
+    <a *ngIf="!isAuthenticated" mat-button routerLink="/register">Register</a>
+    
+    <a *ngIf="hasAnyRole('DEALER')" mat-button routerLink="/dealer/listings" routerLinkActive="active">
+      My Listings
+    </a>
+    <a *ngIf="hasAnyRole('ADMIN')" mat-button routerLink="/admin" routerLinkActive="active">
+      Admin Panel
+    </a>
+  </nav>
+
+  <button *ngIf="isAuthenticated" mat-icon-button [matMenuTriggerFor]="userMenu">
+    <mat-icon>account_circle</mat-icon>
+  </button>
+
+  <mat-menu #userMenu="matMenu">
+    <button mat-menu-item routerLink="/profile">
+      <mat-icon>person</mat-icon>
+      <span>Profile</span>
+    </button>
+    <button mat-menu-item routerLink="/favorites">
+      <mat-icon>favorite</mat-icon>
+      <span>Favorites</span>
+    </button>
+    <button mat-menu-item routerLink="/purchase-requests">
+      <mat-icon>shopping_cart</mat-icon>
+      <span>Purchase Requests</span>
+    </button>
+    <mat-divider></mat-divider>
+    <button mat-menu-item (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      <span>Logout</span>
+    </button>
+  </mat-menu>
+</mat-toolbar>
+
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav #sidenav mode="side" opened="false" class="sidenav">
+    <mat-nav-list>
+      <a mat-list-item routerLink="/" (click)="sidenav.close()">
+        <mat-icon>home</mat-icon>
+        <span>Home</span>
+      </a>
+      <a mat-list-item routerLink="/cars" (click)="sidenav.close()">
+        <mat-icon>directions_car</mat-icon>
+        <span>Browse Cars</span>
+      </a>
+      
+      <mat-divider *ngIf="isAuthenticated"></mat-divider>
+      
+      <a *ngIf="isAuthenticated" mat-list-item routerLink="/profile" (click)="sidenav.close()">
+        <mat-icon>person</mat-icon>
+        <span>Profile</span>
+      </a>
+      <a *ngIf="isAuthenticated" mat-list-item routerLink="/favorites" (click)="sidenav.close()">
+        <mat-icon>favorite</mat-icon>
+        <span>Favorites</span>
+      </a>
+      <a *ngIf="isAuthenticated" mat-list-item routerLink="/purchase-requests" (click)="sidenav.close()">
+        <mat-icon>shopping_cart</mat-icon>
+        <span>Purchase Requests</span>
+      </a>
+      
+      <a *ngIf="hasAnyRole('DEALER')" mat-list-item routerLink="/dealer/listings" (click)="sidenav.close()">
+        <mat-icon>store</mat-icon>
+        <span>My Listings</span>
+      </a>
+      <a *ngIf="hasAnyRole('ADMIN')" mat-list-item routerLink="/admin" (click)="sidenav.close()">
+        <mat-icon>admin_panel_settings</mat-icon>
+        <span>Admin Panel</span>
+      </a>
+      
+      <mat-divider></mat-divider>
+      
+      <a *ngIf="!isAuthenticated" mat-list-item routerLink="/login" (click)="sidenav.close()">
+        <mat-icon>login</mat-icon>
+        <span>Login</span>
+      </a>
+      <a *ngIf="!isAuthenticated" mat-list-item routerLink="/register" (click)="sidenav.close()">
+        <mat-icon>person_add</mat-icon>
+        <span>Register</span>
+      </a>
+      <a *ngIf="isAuthenticated" mat-list-item (click)="logout(); sidenav.close()">
+        <mat-icon>logout</mat-icon>
+        <span>Logout</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <main class="main-content">
+      <router-outlet></router-outlet>
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

@@ -1,0 +1,34 @@
+<div class="carousel-container" [style.height]="height">
+  <div class="carousel-slide">
+    <img 
+      [src]="displayImages[currentIndex]" 
+      [alt]="'Car image ' + (currentIndex + 1)"
+      class="carousel-image">
+    
+    <button 
+      mat-icon-button 
+      class="carousel-btn prev-btn"
+      (click)="prevImage()"
+      *ngIf="displayImages.length > 1">
+      <mat-icon>chevron_left</mat-icon>
+    </button>
+    
+    <button 
+      mat-icon-button 
+      class="carousel-btn next-btn"
+      (click)="nextImage()"
+      *ngIf="displayImages.length > 1">
+      <mat-icon>chevron_right</mat-icon>
+    </button>
+  </div>
+  
+  <div class="carousel-indicators" *ngIf="displayImages.length > 1">
+    <button
+      *ngFor="let img of displayImages; let i = index"
+      class="indicator"
+      [class.active]="i === currentIndex"
+      (click)="goToImage(i)"
+      [attr.aria-label]="'Go to image ' + (i + 1)">
+    </button>
+  </div>
+</div>

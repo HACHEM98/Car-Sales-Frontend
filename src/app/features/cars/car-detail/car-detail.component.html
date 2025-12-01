@@ -1,0 +1,100 @@
+<div class="car-detail-container container" *ngIf="car">
+  <app-loading-spinner *ngIf="loading"></app-loading-spinner>
+
+  <div *ngIf="!loading" class="car-detail-content">
+    <div class="car-images">
+      <app-image-carousel [images]="car.images" height="500px"></app-image-carousel>
+    </div>
+
+    <div class="car-info">
+      <div class="car-header">
+        <h1 class="car-title">{{ car.make }} {{ car.model }}</h1>
+        <button 
+          mat-icon-button 
+          (click)="toggleFavorite()"
+          [color]="isFavorite ? 'warn' : 'primary'">
+          <mat-icon>{{ isFavorite ? 'favorite' : 'favorite_border' }}</mat-icon>
+        </button>
+      </div>
+
+      <div class="car-price">
+        <span class="price">${{ car.price | number:'1.0-0' }}</span>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <div class="car-specs">
+        <div class="spec-item">
+          <mat-icon>calendar_today</mat-icon>
+          <span class="spec-label">Year:</span>
+          <span class="spec-value">{{ car.year }}</span>
+        </div>
+        <div class="spec-item">
+          <mat-icon>speed</mat-icon>
+          <span class="spec-label">Mileage:</span>
+          <span class="spec-value">{{ car.mileage | number }} miles</span>
+        </div>
+        <div class="spec-item">
+          <mat-icon>local_gas_station</mat-icon>
+          <span class="spec-label">Fuel Type:</span>
+          <span class="spec-value">{{ car.fuelType }}</span>
+        </div>
+        <div class="spec-item">
+          <mat-icon>settings</mat-icon>
+          <span class="spec-label">Transmission:</span>
+          <span class="spec-value">{{ car.transmission }}</span>
+        </div>
+        <div class="spec-item">
+          <mat-icon>category</mat-icon>
+          <span class="spec-label">Condition:</span>
+          <span class="spec-value">{{ car.condition }}</span>
+        </div>
+        <div class="spec-item">
+          <mat-icon>palette</mat-icon>
+          <span class="spec-label">Color:</span>
+          <span class="spec-value">{{ car.color }}</span>
+        </div>
+        <div class="spec-item">
+          <mat-icon>engineering</mat-icon>
+          <span class="spec-label">Engine:</span>
+          <span class="spec-value">{{ car.engineSize }}</span>
+        </div>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <div class="car-description" *ngIf="car.description">
+        <h3>Description</h3>
+        <p>{{ car.description }}</p>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <div class="seller-info">
+        <h3>Seller Information</h3>
+        <div class="seller-details">
+          <p><strong>{{ car.sellerName }}</strong></p>
+          <p *ngIf="car.sellerEmail">{{ car.sellerEmail }}</p>
+          <p *ngIf="car.sellerPhone">{{ car.sellerPhone }}</p>
+        </div>
+      </div>
+
+      <div class="car-actions">
+        <button 
+          mat-raised-button 
+          color="primary" 
+          class="action-button"
+          (click)="requestPurchase()">
+          <mat-icon>shopping_cart</mat-icon>
+          Request Purchase
+        </button>
+        <button 
+          mat-button 
+          (click)="toggleFavorite()">
+          <mat-icon>{{ isFavorite ? 'favorite' : 'favorite_border' }}</mat-icon>
+          {{ isFavorite ? 'Remove from Favorites' : 'Add to Favorites' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

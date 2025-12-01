@@ -1,0 +1,43 @@
+<div class="home-container">
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">Find Your Perfect Car</h1>
+      <p class="hero-subtitle">Browse thousands of vehicles from trusted dealers</p>
+      
+      <div class="search-bar">
+        <mat-form-field appearance="outline" class="search-input">
+          <mat-label>Search for cars</mat-label>
+          <input 
+            matInput 
+            [(ngModel)]="searchQuery"
+            (keyup.enter)="onSearch()"
+            placeholder="Make, model, or keyword">
+          <mat-icon matPrefix>search</mat-icon>
+        </mat-form-field>
+        <button mat-raised-button color="primary" (click)="onSearch()">
+          Search
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured-section container">
+    <h2 class="section-title">Featured Cars</h2>
+    
+    <app-loading-spinner *ngIf="loading"></app-loading-spinner>
+    
+    <div class="cars-grid" *ngIf="!loading">
+      <app-car-card 
+        *ngFor="let car of featuredCars" 
+        [car]="car"
+        [showFavoriteButton]="false">
+      </app-car-card>
+    </div>
+
+    <div class="view-all-section" *ngIf="!loading && featuredCars.length > 0">
+      <button mat-raised-button color="primary" routerLink="/cars">
+        View All Cars
+      </button>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,103 @@
+<mat-expansion-panel class="filter-panel">
+  <mat-expansion-panel-header>
+    <mat-panel-title>
+      <mat-icon>filter_list</mat-icon>
+      Filters
+    </mat-panel-title>
+  </mat-expansion-panel-header>
+
+  <form [formGroup]="filterForm" class="filter-form">
+    <div class="filter-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Search</mat-label>
+        <input matInput formControlName="search" placeholder="Make, model, or keyword">
+        <mat-icon matPrefix>search</mat-icon>
+      </mat-form-field>
+    </div>
+
+    <div class="filter-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Make</mat-label>
+        <input matInput formControlName="make" placeholder="e.g., Toyota">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Model</mat-label>
+        <input matInput formControlName="model" placeholder="e.g., Camry">
+      </mat-form-field>
+    </div>
+
+    <div class="filter-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Min Price</mat-label>
+        <input matInput type="number" formControlName="minPrice" placeholder="0">
+        <span matPrefix>$&nbsp;</span>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Max Price</mat-label>
+        <input matInput type="number" formControlName="maxPrice" placeholder="100000">
+        <span matPrefix>$&nbsp;</span>
+      </mat-form-field>
+    </div>
+
+    <div class="filter-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Min Year</mat-label>
+        <input matInput type="number" formControlName="minYear" placeholder="2000">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Max Year</mat-label>
+        <input matInput type="number" formControlName="maxYear" placeholder="2024">
+      </mat-form-field>
+    </div>
+
+    <div class="filter-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Max Mileage</mat-label>
+        <input matInput type="number" formControlName="maxMileage" placeholder="100000">
+        <span matSuffix>miles</span>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Fuel Type</mat-label>
+        <mat-select formControlName="fuelType">
+          <mat-option value="">All</mat-option>
+          <mat-option *ngFor="let fuel of fuelTypes" [value]="fuel">
+            {{ fuel }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="filter-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Transmission</mat-label>
+        <mat-select formControlName="transmission">
+          <mat-option value="">All</mat-option>
+          <mat-option *ngFor="let trans of transmissions" [value]="trans">
+            {{ trans }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Condition</mat-label>
+        <mat-select formControlName="condition">
+          <mat-option value="">All</mat-option>
+          <mat-option *ngFor="let cond of conditions" [value]="cond">
+            {{ cond }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="filter-actions">
+      <button mat-button type="button" (click)="clearFilters()">
+        <mat-icon>clear</mat-icon>
+        Clear All
+      </button>
+    </div>
+  </form>
+</mat-expansion-panel>

@@ -1,0 +1,29 @@
+.filter-panel {
+  margin-bottom: 24px;
+}
+
+.filter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 0;
+}
+
+.filter-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.filter-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+mat-expansion-panel-header {
+  ::ng-deep .mat-content {
+    align-items: center;
+    gap: 8px;
+  }
+}

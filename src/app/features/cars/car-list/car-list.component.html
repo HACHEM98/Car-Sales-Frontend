@@ -1,0 +1,37 @@
+<div class="car-list-container container">
+  <h1 class="page-title">Browse Cars</h1>
+
+  <app-car-filter (filterChange)="onFilterChange($event)"></app-car-filter>
+
+  <app-loading-spinner *ngIf="loading" message="Loading cars..."></app-loading-spinner>
+
+  <div *ngIf="!loading">
+    <div class="results-info">
+      <p>Found {{ totalItems }} car(s)</p>
+    </div>
+
+    <div class="cars-grid" *ngIf="cars.length > 0">
+      <app-car-card
+        *ngFor="let car of cars"
+        [car]="car"
+        [showFavoriteButton]="true"
+        (favoriteToggle)="onFavoriteToggle($event)"
+        (requestPurchase)="onRequestPurchase($event)">
+      </app-car-card>
+    </div>
+
+    <div class="no-results" *ngIf="cars.length === 0">
+      <mat-icon class="no-results-icon">directions_car</mat-icon>
+      <p>No cars found matching your criteria.</p>
+      <p>Try adjusting your filters.</p>
+    </div>
+
+    <app-pagination
+      *ngIf="cars.length > 0"
+      [totalItems]="totalItems"
+      [pageSize]="pageSize"
+      [currentPage]="currentPage"
+      (pageChange)="onPageChange($event)">
+    </app-pagination>
+  </div>
+</div>

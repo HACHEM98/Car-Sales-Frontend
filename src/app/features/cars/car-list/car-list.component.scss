@@ -1,0 +1,42 @@
+.car-list-container {
+  padding: 32px 16px;
+  min-height: calc(100vh - 64px);
+}
+
+.page-title {
+  font-size: 2.5rem;
+  font-weight: 300;
+  margin: 0 0 32px 0;
+}
+
+.results-info {
+  margin-bottom: 24px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.cars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.no-results {
+  text-align: center;
+  padding: 64px 16px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.no-results-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+@media (max-width: 768px) {
+  .cars-grid {
+    grid-template-columns: 1fr;
+  }
+}

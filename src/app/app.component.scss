@@ -1,0 +1,74 @@
+.app-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.menu-button {
+  margin-right: 16px;
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: inherit;
+  font-size: 1.25rem;
+  font-weight: 500;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.logo-text {
+  @media (max-width: 600px) {
+    display: none;
+  }
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.desktop-nav {
+  display: flex;
+  gap: 8px;
+
+  @media (max-width: 960px) {
+    display: none;
+  }
+
+  a.active {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+}
+
+.sidenav-container {
+  height: calc(100vh - 64px);
+}
+
+.sidenav {
+  width: 250px;
+}
+
+.mat-nav-list {
+  padding-top: 0;
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 16px;
+
+    mat-icon {
+      margin-right: 0;
+    }
+  }
+}
+
+.main-content {
+  min-height: calc(100vh - 64px);
+}
